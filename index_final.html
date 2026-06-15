@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>El Pergamino Vocacional</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#2b1d4a,#0d0918);
+
+min-height:100vh;
+
+font-family:Georgia,serif;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+overflow-x:hidden;
+
+}
+
+.container{
+
+width:100%;
+max-width:900px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,0.1);
+
+border-radius:24px;
+
+padding:40px;
+
+box-shadow:
+0 0 40px rgba(0,0,0,0.5);
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.title{
+
+font-size:3rem;
+
+text-align:center;
+
+margin-bottom:15px;
+
+color:#F5D487;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#C9C3E6;
+
+line-height:1.6;
+
+margin-bottom:30px;
+
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+font-size:1rem;
+
+margin-top:15px;
+
+margin-bottom:25px;
+
+background:white;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.primary{
+
+background:#F5D487;
+
+color:#1a1a1a;
+
+}
+
+.primary:hover{
+
+transform:translateY(-2px);
+
+}
+
+.option{
+
+background:rgba(255,255,255,0.08);
+
+color:white;
+
+margin-bottom:12px;
+
+text-align:left;
+
+}
+
+.option:hover{
+
+background:rgba(255,255,255,0.15);
+
+}
+
+.progress{
+
+margin-top:25px;
+
+font-size:.9rem;
+
+text-align:center;
+
+color:#BFB8DB;
+
+}
+
+.houseTitle{
+
+font-size:3rem;
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+.section{
+
+margin-top:25px;
+
+}
+
+.section h3{
+
+color:#F5D487;
+
+margin-bottom:10px;
+
+}
+
+.tag{
+
+display:inline-block;
+
+padding:8px 14px;
+
+margin:5px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+}
+
+.bar{
+
+height:18px;
+
+background:#29233D;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:6px;
+
+margin-bottom:15px;
+
+}
+
+.fill{
+
+height:100%;
+
+transition:1s;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+text-align:center;
+
+font-size:.8rem;
+
+color:#A39CC4;
+
+}
+
+.star{
+
+position:fixed;
+
+background:white;
+
+border-radius:50%;
+
+opacity:.2;
+
+pointer-events:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- INTRO -->
+
+<div id="intro" class="card">
+
+<h1 class="title">
+📜 El Pergamino Vocacional
+</h1>
+
+<p class="subtitle">
+
+Descubre cuál es tu casa dominante,
+qué carreras encajan contigo,
+qué fortalezas te distinguen
+y dónde podrías estudiar en México.
+
+</p>
+
+<input
+id="studentName"
+placeholder="Escribe tu nombre"
+/>
+
+<button
+class="primary"
+onclick="startQuiz()">
+
+Comenzar evaluación
+
+</button>
+
+<div class="footer">
+
+20 preguntas • Hogwarts + Orientación Vocacional
+
+</div>
+
+</div>
+
+<!-- QUIZ -->
+
+<div id="quiz" class="card hidden">
+
+<h2 id="questionText"></h2>
+
+<div id="answers"></div>
+
+<div
+class="progress"
+id="progressText">
+</div>
+
+</div>
+
+<!-- RESULTADO -->
+
+<div id="result" class="card hidden">
+
+<h1
+id="houseName"
+class="houseTitle">
+</h1>
+
+<div id="resultContent">
+</div>
+
+<br>
+
+<button
+class="primary"
+onclick="location.reload()">
+
+Volver a empezar
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let currentQuestion = 0;
+
+let scores = {
+
+G:0,
+R:0,
+S:0,
+H:0
+
+};
+
+const questions = [
+
+{
+text:"Ante un problema inesperado en tu equipo...",
+options:[
+["Tomas la iniciativa y actúas de inmediato.","G"],
+["Analizas cuidadosamente la situación.","R"],
+["Piensas cuál estrategia dará mejores resultados.","S"],
+["Buscas que todos estén bien antes de actuar.","H"]
+]
+},
+
+{
+text:"¿Qué te motiva más?",
+options:[
+["Los retos y la aventura.","G"],
+["Aprender cosas nuevas.","R"],
+["El éxito y reconocimiento.","S"],
+["Ayudar a otras personas.","H"]
+]
+},
+
+{
+text:"Tus amigos te describen como...",
+options:[
+["Valiente y decidido.","G"],
+["Inteligente y creativo.","R"],
+["Ambicioso y estratégico.","S"],
+["Leal y amable.","H"]
+]
+},
+
+{
+text:"Tu lugar ideal de trabajo sería...",
+options:[
+["Uno dinámico y emocionante.","G"],
+["Un laboratorio o centro de investigación.","R"],
+["Una empresa importante.","S"],
+["Una comunidad o institución educativa.","H"]
+]
+},
+
+{
+text:"Cuando tomas decisiones importantes...",
+options:[
+["Confías en tu instinto.","G"],
+["Analizas todos los datos.","R"],
+["Piensas en el beneficio futuro.","S"],
+["Escuchas a quienes te rodean.","H"]
+]
+},
+
+{
+text:"¿Qué harías si ganaras un gran premio?",
+options:[
+["Buscar una nueva aventura.","G"],
+["Aprender algo nuevo.","R"],
+["Invertirlo para crecer.","S"],
+["Compartirlo con tu familia.","H"]
+]
+},
+
+{
+text:"Materia favorita:",
+options:[
+["Deportes o educación física.","G"],
+["Matemáticas y ciencias.","R"],
+["Economía y negocios.","S"],
+["Ciencias sociales.","H"]
+]
+},
+
+{
+text:"Ante un conflicto...",
+options:[
+["Lo enfrentas directamente.","G"],
+["Analizas las causas.","R"],
+["Negocias la mejor solución.","S"],
+["Intentas reconciliar a todos.","H"]
+]
+},
+
+{
+text:"En tu tiempo libre prefieres...",
+options:[
+["Actividad física.","G"],
+["Leer o investigar.","R"],
+["Trabajar en proyectos.","S"],
+["Pasar tiempo con amigos.","H"]
+]
+},
+
+{
+text:"¿Cómo prefieres trabajar?",
+options:[
+["Liderando equipos.","G"],
+["De manera independiente.","R"],
+["Con objetivos claros.","S"],
+["En colaboración.","H"]
+]
+},
+
+{
+text:"Lo que más valoras en un líder:",
+options:[
+["Valentía.","G"],
+["Inteligencia.","R"],
+["Visión estratégica.","S"],
+["Empatía.","H"]
+]
+},
+
+{
+text:"Ante una emergencia...",
+options:[
+["Actúo inmediatamente.","G"],
+["Evalúo la situación.","R"],
+["Minimizo riesgos.","S"],
+["Ayudo a los afectados.","H"]
+]
+},
+
+{
+text:"Tu mayor fortaleza:",
+options:[
+["Coraje.","G"],
+["Curiosidad.","R"],
+["Determinación.","S"],
+["Lealtad.","H"]
+]
+},
+
+{
+text:"Historias favoritas:",
+options:[
+["Acción y aventura.","G"],
+["Misterios complejos.","R"],
+["Historias de éxito.","S"],
+["Amistad y valores.","H"]
+]
+},
+
+{
+text:"Si organizaras un viaje...",
+options:[
+["Improvisarías.","G"],
+["Investigarías todo.","R"],
+["Buscarías el mejor beneficio.","S"],
+["Invitarías a tus seres queridos.","H"]
+]
+},
+
+{
+text:"Lo que más te frustra:",
+options:[
+["La inacción.","G"],
+["No entender algo.","R"],
+["No recibir reconocimiento.","S"],
+["Ver sufrir a alguien.","H"]
+]
+},
+
+{
+text:"Las reglas para ti son...",
+options:[
+["Flexibles si es necesario.","G"],
+["Algo para analizar.","R"],
+["Herramientas para avanzar.","S"],
+["Importantes para convivir.","H"]
+]
+},
+
+{
+text:"Si tuvieras un superpoder...",
+options:[
+["Valentía absoluta.","G"],
+["Conocimiento infinito.","R"],
+["Persuasión total.","S"],
+["Sanar personas.","H"]
+]
+},
+
+{
+text:"Cuando alcanzas una meta...",
+options:[
+["Busco otra inmediatamente.","G"],
+["Reflexiono sobre lo aprendido.","R"],
+["Pienso en el siguiente nivel.","S"],
+["Lo celebro con quienes me ayudaron.","H"]
+]
+},
+
+{
+text:"Consejo para alguien más joven:",
+options:[
+["Atrévete.","G"],
+["Pregunta siempre.","R"],
+["Ten metas claras.","S"],
+["Cuida a los demás.","H"]
+]
+}
+
+];
+
+const houses = {
+
+G:{
+name:"🦁 Gryffindor",
+color:"#D9714A",
+
+characters:[
+"Harry Potter",
+"Hermione Granger",
+"Ron Weasley",
+"Minerva McGonagall",
+"Albus Dumbledore",
+"Neville Longbottom",
+"Ginny Weasley",
+"Remus Lupin",
+"James Potter",
+"Sirius Black"
+],
+
+strengths:[
+"Valentía",
+"Liderazgo",
+"Determinación",
+"Coraje",
+"Iniciativa"
+],
+
+weaknesses:[
+"Impulsividad",
+"Terquedad",
+"Competitividad"
+],
+
+careers:[
+"Medicina",
+"Derecho",
+"Protección Civil",
+"Administración Pública",
+"Criminología"
+],
+
+universities:[
+"BUAP",
+"UNAM",
+"IPN",
+"UAM",
+"Universidad de Guadalajara"
+]
+
+},
+
+R:{
+name:"🦅 Ravenclaw",
+color:"#6FA3D9",
+
+characters:[
+"Luna Lovegood",
+"Cho Chang",
+"Filius Flitwick",
+"Garrick Ollivander",
+"Padma Patil",
+"Marcus Belby",
+"Millicent Bagnold",
+"Quirinus Quirrell",
+"Helena Ravenclaw",
+"Terry Boot"
+],
+
+strengths:[
+"Creatividad",
+"Inteligencia",
+"Innovación",
+"Curiosidad",
+"Análisis"
+],
+
+weaknesses:[
+"Sobrepensar",
+"Perfeccionismo",
+"Aislamiento"
+],
+
+careers:[
+"Ingeniería en Software",
+"Ciencia de Datos",
+"IA",
+"Ciberseguridad",
+"Arquitectura"
+],
+
+universities:[
+"IPN",
+"UNAM",
+"BUAP",
+"UANL",
+"Universidad Veracruzana"
+]
+
+},
+
+S:{
+name:"🐍 Slytherin",
+color:"#6FAE8C",
+
+characters:[
+"Draco Malfoy",
+"Severus Snape",
+"Horace Slughorn",
+"Merlin",
+"Regulus Black",
+"Scorpius Malfoy",
+"Andromeda Tonks",
+"Phineas Nigellus",
+"Tom Riddle joven",
+"Blaise Zabini"
+],
+
+strengths:[
+"Ambición",
+"Estrategia",
+"Liderazgo",
+"Negociación",
+"Visión"
+],
+
+weaknesses:[
+"Orgullo",
+"Obsesión por el éxito",
+"Competitividad excesiva"
+],
+
+careers:[
+"Finanzas",
+"Economía",
+"Administración",
+"Derecho Corporativo",
+"Mercadotecnia"
+],
+
+universities:[
+"UNAM",
+"IPN",
+"BUAP",
+"UANL",
+"Universidad de Guanajuato"
+]
+
+},
+
+H:{
+name:"🦡 Hufflepuff",
+color:"#E8C94A",
+
+characters:[
+"Cedric Diggory",
+"Nymphadora Tonks",
+"Pomona Sprout",
+"Newt Scamander",
+"Hannah Abbott",
+"Susan Bones",
+"Ernie Macmillan",
+"Fat Friar",
+"Teddy Lupin",
+"Bridget Wenlock"
+],
+
+strengths:[
+"Empatía",
+"Trabajo en equipo",
+"Paciencia",
+"Lealtad",
+"Responsabilidad"
+],
+
+weaknesses:[
+"Confiar demasiado",
+"Evitar confrontaciones",
+"Indecisión"
+],
+
+careers:[
+"Psicología",
+"Enfermería",
+"Pedagogía",
+"Trabajo Social",
+"Nutrición"
+],
+
+universities:[
+"BUAP",
+"UNAM",
+"UDG",
+"Universidad Autónoma de Tlaxcala",
+"Universidad Autónoma de Querétaro"
+]
+
+}
+
+};
+
+function startQuiz(){
+
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+
+showQuestion();
+
+}
+function showQuestion(){
+
+const q = questions[currentQuestion];
+
+document.getElementById("questionText").innerHTML =
+q.text;
+
+document.getElementById("progressText").innerHTML =
+`Pregunta ${currentQuestion + 1} de ${questions.length}`;
+
+const answersDiv =
+document.getElementById("answers");
+
+answersDiv.innerHTML = "";
+
+q.options.forEach(option=>{
+
+const btn =
+document.createElement("button");
+
+btn.className =
+"option";
+
+btn.innerHTML =
+option[0];
+
+btn.onclick = ()=>{
+
+answerQuestion(option[1]);
+
+};
+
+answersDiv.appendChild(btn);
+
+});
+
+}
+
+function answerQuestion(house){
+
+scores[house]++;
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+showQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}
+
+function showResult(){
+
+document.getElementById("quiz")
+.classList.add("hidden");
+
+document.getElementById("result")
+.classList.remove("hidden");
+
+let winner = "G";
+
+Object.keys(scores).forEach(h=>{
+
+if(scores[h] > scores[winner]){
+
+winner = h;
+
+}
+
+});
+
+const house =
+houses[winner];
+
+document.getElementById("houseName")
+.innerHTML =
+house.name;
+
+const studentName =
+document.getElementById("studentName").value || "Estudiante";
+
+let randomCharacter =
+house.characters[
+Math.floor(
+Math.random() *
+house.characters.length
+)
+];
+
+let html = `
+
+<h2 style="
+text-align:center;
+color:${house.color};
+margin-bottom:20px;
+">
+${studentName}
+</h2>
+
+<p style="
+text-align:center;
+margin-bottom:25px;
+font-size:18px;
+">
+Tu casa dominante es
+<strong>${house.name}</strong>
+</p>
+
+<div class="section">
+
+<h3>⚡ Personaje Compatible</h3>
+
+<p>
+${randomCharacter}
+</p>
+
+</div>
+
+<div class="section">
+
+<h3>💪 Fortalezas</h3>
+
+`;
+
+house.strengths.forEach(item=>{
+
+html += `
+<span class="tag">
+${item}
+</span>
+`;
+
+});
+
+html += `
+
+</div>
+
+<div class="section">
+
+<h3>⚠️ Áreas de Mejora</h3>
+
+`;
+
+house.weaknesses.forEach(item=>{
+
+html += `
+<span class="tag">
+${item}
+</span>
+`;
+
+});
+
+html += `
+
+</div>
+
+<div class="section">
+
+<h3>🎓 Carreras Recomendadas</h3>
+
+`;
+
+house.careers.forEach(item=>{
+
+html += `
+<span class="tag">
+${item}
+</span>
+`;
+
+});
+
+html += `
+
+</div>
+
+<div class="section">
+
+<h3>🏫 Universidades Públicas Recomendadas</h3>
+
+`;
+
+house.universities.forEach(item=>{
+
+html += `
+<span class="tag">
+${item}
+</span>
+`;
+
+});
+
+html += `
+
+</div>
+
+<div class="section">
+
+<h3>📊 Afinidad por Casa</h3>
+
+`;
+
+Object.keys(scores).forEach(h=>{
+
+const percentage =
+Math.round(
+(scores[h] / questions.length)
+* 100
+);
+
+html += `
+
+<p>
+${houses[h].name}
+(${percentage}%)
+</p>
+
+<div class="bar">
+
+<div
+class="fill"
+style="
+width:${percentage}%;
+background:${houses[h].color};
+">
+</div>
+
+</div>
+
+`;
+
+});
+
+html += `
+
+</div>
+
+<div class="section">
+
+<h3>📜 Perfil Vocacional</h3>
+
+<p style="
+line-height:1.8;
+">
+
+Tu perfil muestra una fuerte afinidad con
+${house.name}.
+
+Tus respuestas indican que destacas por
+${house.strengths[0].toLowerCase()},
+${house.strengths[1].toLowerCase()}
+y
+${house.strengths[2].toLowerCase()}.
+
+Las carreras relacionadas con esta casa
+suelen ofrecer grandes oportunidades de
+desarrollo profesional en México y a nivel
+internacional.
+
+</p>
+
+</div>
+
+`;
+
+document.getElementById("resultContent")
+.innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>
